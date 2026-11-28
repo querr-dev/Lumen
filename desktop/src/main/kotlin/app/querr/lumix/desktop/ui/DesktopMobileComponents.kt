@@ -998,7 +998,7 @@ fun DesktopSelectedServerCard(
                 contentAlignment = Alignment.Center,
             ) {
                 if (profile?.countryFlag != null) {
-                    Text(profile.countryFlag, style = MaterialTheme.typography.titleLarge)
+                    DesktopFlagIcon(profile.countryFlag, size = 44.dp)
                 } else {
                     Icon(Icons.Rounded.Public, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }

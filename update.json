@@ -1,22 +1,22 @@
 {
-    "versionName":  "1.0.1",
-    "minSupportedVersion":  "1.0.0",
-    "publishedAt":  "2026-11-28T14:30:21Z",
-    "releasePageUrl":  "https://github.com/querr-dev/Lumix/releases/latest",
-    "changelog":  "Исправлено отображение панели вкладок на экране «Серверы».",
-    "android":  {
-                    "url":  "https://github.com/querr-dev/Lumix/releases/download/v1.0.1/Lumix-1.0.1-release.apk",
-                    "sha256":  "3bc7ddb7dcafa5d1b234565ceb79e83366a232f49c749cb5872cd0d7bdaaa4d7",
-                    "sizeBytes":  91740427
-                },
-    "androidTv":  {
-                      "url":  "https://github.com/querr-dev/Lumix/releases/download/v1.0.1/LumixTV-1.0.0-release.apk",
-                      "sha256":  "f90cbc1c3438a0e78a7a5410c5d2c272cdacd27624f290be98da5d3891060243",
-                      "sizeBytes":  46243325
-                  },
-    "windows":  {
-                    "url":  "https://github.com/querr-dev/Lumix/releases/download/v1.0.1/Lumix-Windows-Setup.exe",
-                    "sha256":  "d775ac23b683c9da577cf1870f5cf43cce00fcb9f93a298fe8d97ab071a588a4",
-                    "sizeBytes":  134480110
-                }
+  "versionName": "1.0.1",
+  "minSupportedVersion": "1.0.0",
+  "publishedAt": "2026-11-28T17:25:00Z",
+  "releasePageUrl": "https://github.com/querr-dev/Lumix/releases/latest",
+  "changelog": "Исправлено отображение панели вкладок на экране «Серверы» и выбор темы на Android TV.",
+  "android": {
+    "url": "https://github.com/querr-dev/Lumix/releases/download/v1.0.1/Lumix-1.0.1-release.apk",
+    "sha256": "d05958eb2b93c31f04938818056d448f6b55fe463fa280ae0e3627d573dcbd86",
+    "sizeBytes": 91741801
+  },
+  "androidTv": {
+    "url": "https://github.com/querr-dev/Lumix/releases/download/v1.0.1/LumixTV-1.0.1-release.apk",
+    "sha256": "fed902ebfdf5fd38269704e014f1143c68c30d605a52e2a498977e7833a04bcf",
+    "sizeBytes": 46244766
+  },
+  "windows": {
+    "url": "https://github.com/querr-dev/Lumix/releases/download/v1.0.1/Lumix-Windows-Setup.exe",
+    "sha256": "d75c18bfc95d78d8426bdd2fc627b3cc9abba4496a6c6d6b656c2c2916825d1b",
+    "sizeBytes": 146127872
+  }
 }

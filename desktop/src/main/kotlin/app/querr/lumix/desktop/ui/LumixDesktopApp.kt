@@ -782,7 +782,7 @@ private fun DedicatedServerRow(
             contentAlignment = Alignment.Center,
         ) {
             if (profile.countryFlag != null) {
-                Text(text = profile.countryFlag, style = MaterialTheme.typography.titleMedium)
+                DesktopFlagIcon(profile.countryFlag, size = 40.dp)
             } else {
                 Icon(
                     imageVector = Icons.Rounded.Public,

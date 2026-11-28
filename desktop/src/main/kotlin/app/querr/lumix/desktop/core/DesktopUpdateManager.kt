@@ -22,7 +22,7 @@ import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import kotlin.system.exitProcess
 
-const val LUMIX_DESKTOP_VERSION = "1.0.0"
+const val LUMIX_DESKTOP_VERSION = "1.0.1"
 private const val DESKTOP_UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/querr-dev/Lumix/main/update.json"
 private const val DESKTOP_UPDATE_MANIFEST_FALLBACK_URL = "https://raw.githubusercontent.com/querr-dev/Lumix/master/update.json"
 

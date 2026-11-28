@@ -39,7 +39,12 @@ class SettingsViewModel @Inject constructor(
     private val repository: LumixRepository,
     private val deviceIdentityProvider: DeviceIdentityProvider,
     private val appUpdateManager: AppUpdateManager,
+    private val themeManager: app.querr.lumix.ui.theme.ThemeManager,
 ) : ViewModel() {
+
+    fun setTvThemeMode(mode: app.querr.lumix.ui.tv.TvThemeMode) {
+        viewModelScope.launch { themeManager.selectTheme(mode.themeId) }
+    }
 
     val updateState: StateFlow<AppUpdateState> = appUpdateManager.state
     val updateMessages = appUpdateManager.messages

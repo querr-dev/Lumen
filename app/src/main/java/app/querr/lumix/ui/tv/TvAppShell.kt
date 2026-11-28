@@ -330,6 +330,12 @@ fun TvAppShell(
                         onToggleSendHwid = settingsViewModel::setSendDeviceInfo,
                         onToggleAutoCheckUpdates = settingsViewModel::setAutoCheckAppUpdates,
                         onCheckUpdates = settingsViewModel::checkForAppUpdates,
+                        themeMode = TvThemeMode.fromThemeId(settings.activeThemeId),
+                        onCycleTheme = {
+                            val modes = TvThemeMode.entries
+                            val current = TvThemeMode.fromThemeId(settings.activeThemeId)
+                            settingsViewModel.setTvThemeMode(modes[(current.ordinal + 1) % modes.size])
+                        },
                         onCyclePingType = {
                             val list = PingType.entries
                             val next = list[(list.indexOf(settings.pingType) + 1) % list.size]
@@ -1232,6 +1238,20 @@ private fun TvQrPairingContent(
     }
 }
 
+enum class TvThemeMode(val label: String, val themeId: String) {
+    SYSTEM("Системная", "sys_classic_system"),
+    LIGHT("Светлая", "sys_classic_light"),
+    DARK("Тёмная", "sys_classic_dark");
+
+    companion object {
+        fun fromThemeId(id: String): TvThemeMode = when (id) {
+            "sys_classic_light", "sys_material_you_light" -> LIGHT
+            "sys_classic_dark", "sys_material_you_dark" -> DARK
+            else -> SYSTEM
+        }
+    }
+}
+
 @Composable
 private fun TvSettingsContent(
     autoSelectFastest: Boolean,
@@ -1251,6 +1271,8 @@ private fun TvSettingsContent(
     onToggleAutoCheckUpdates: (Boolean) -> Unit,
     onCheckUpdates: () -> Unit,
     onCyclePingType: () -> Unit,
+    themeMode: TvThemeMode,
+    onCycleTheme: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -1270,6 +1292,34 @@ private fun TvSettingsContent(
             checked = autoSelectFastest,
             onToggle = { onToggleAutoSelect(!autoSelectFastest) },
         )
+
+        TvFocusableCard(
+            onClick = onCycleTheme,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            cornerRadius = 18.dp,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Тема оформления", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Нажмите OK для переключения: Системная → Светлая → Тёмная",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = themeMode.label,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
 
         TvFocusableCard(
             onClick = onCyclePingType,
