@@ -28,7 +28,6 @@ private const val DESKTOP_UPDATE_MANIFEST_FALLBACK_URL = "https://raw.githubuser
 
 @Serializable
 data class DesktopUpdatePlatformAsset(
-    val versionName: String? = null,
     val url: String = "",
     val sha256: String = "",
     val sizeBytes: Long = 0L,
@@ -139,10 +138,7 @@ class DesktopUpdateManager(
                         return@fold
                     }
 
-                    val winAsset = manifest.windows
-                    val latestVersionName = winAsset?.versionName?.takeIf { it.isNotBlank() } ?: manifest.versionName
-
-                    val isNewer = DesktopSemanticVersion.compare(latestVersionName, LUMIX_DESKTOP_VERSION) > 0
+                    val isNewer = DesktopSemanticVersion.compare(manifest.versionName, LUMIX_DESKTOP_VERSION) > 0
                     if (!isNewer) {
                         _state.value = DesktopAppUpdateState.Idle
                         if (manual) {
@@ -151,11 +147,12 @@ class DesktopUpdateManager(
                         return@fold
                     }
 
+                    val winAsset = manifest.windows
                     val url = winAsset?.url?.takeIf { it.isNotBlank() }
                     if (url == null) {
                         _state.value = DesktopAppUpdateState.Idle
                         if (manual) {
-                            onMessage("Найдена версия $latestVersionName, но установщик Windows ещё не опубликован")
+                            onMessage("Найдена версия ${manifest.versionName}, но установщик Windows ещё не опубликован")
                         }
                         return@fold
                     }
@@ -163,8 +160,8 @@ class DesktopUpdateManager(
                     val mandatory = DesktopSemanticVersion.compare(manifest.minSupportedVersion, LUMIX_DESKTOP_VERSION) > 0
                     val available = DesktopAvailableUpdate(
                         currentVersion = LUMIX_DESKTOP_VERSION,
-                        latestVersion = latestVersionName,
-                        changelog = manifest.changelog.ifBlank { "Доступна новая версия Lumix $latestVersionName для Windows." },
+                        latestVersion = manifest.versionName,
+                        changelog = manifest.changelog.ifBlank { "Доступна новая версия Lumix ${manifest.versionName} для Windows." },
                         downloadUrl = url,
                         sha256 = winAsset.sha256.trim(),
                         sizeBytes = winAsset.sizeBytes,
