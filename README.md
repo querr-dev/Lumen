@@ -9,6 +9,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%2F11_x64-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/querr-dev/Lumix/releases/latest)
 [![Core](https://img.shields.io/badge/Core-sing--box_%7C_Xray-8E7CC3?style=for-the-badge)](https://github.com/SagerNet/sing-box)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Telegram-канал](https://img.shields.io/badge/Telegram-%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/lumix-dev)
 [![Support](https://img.shields.io/badge/Поддержать-DonationAlerts-F57C00?style=for-the-badge)](https://www.donationalerts.com/r/querrka)
 
 **Русский** · [English](README.en.md)
