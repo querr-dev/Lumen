@@ -212,24 +212,30 @@ fun ServersScreen(
                 ),
         ) {
             if (tabs.size > 1) {
-                PrimaryScrollableTabRow(
-                    selectedTabIndex = safeTabIndex,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    edgePadding = 16.dp,
-                    divider = {},
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surface),
                 ) {
-                    tabs.forEachIndexed { index, tab ->
-                        Tab(
-                            selected = index == safeTabIndex,
-                            onClick = { selectedTabIndex = index },
-                            text = {
-                                Text(
-                                    text = tab.title,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                        )
+                    PrimaryScrollableTabRow(
+                        selectedTabIndex = safeTabIndex,
+                        containerColor = Color.Transparent,
+                        edgePadding = 16.dp,
+                        divider = {},
+                    ) {
+                        tabs.forEachIndexed { index, tab ->
+                            Tab(
+                                selected = index == safeTabIndex,
+                                onClick = { selectedTabIndex = index },
+                                text = {
+                                    Text(
+                                        text = tab.title,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                },
+                            )
+                        }
                     }
                 }
             }
