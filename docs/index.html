@@ -196,11 +196,11 @@
       </div>
 
       <div class="downloads">
-        <a class="btn" href="https://github.com/querr-dev/Lumix/releases/latest/download/Lumix-1.0.0-release.apk">
+        <a id="btn-android" class="btn" href="https://github.com/querr-dev/Lumix/releases/latest/download/Lumix-1.0.1-release.apk">
           <strong>Скачать для Android</strong>
           <span>Смартфоны и планшеты (.apk)</span>
         </a>
-        <a class="btn" href="https://github.com/querr-dev/Lumix/releases/latest/download/LumixTV-1.0.0-release.apk">
+        <a id="btn-tv" class="btn" href="https://github.com/querr-dev/Lumix/releases/latest/download/LumixTV-1.0.1-release.apk">
           <strong>Скачать для Android TV</strong>
           <span>Телевизоры и ТВ-приставки (.apk)</span>
         </a>
@@ -232,5 +232,13 @@
       <p>© 2026 <a href="https://github.com/querr-dev/Lumix">Lumix</a> · Лицензия GNU GPL v3.0 · <a href="https://www.donationalerts.com/r/querrka">Поддержать проект</a></p>
     </footer>
   </main>
+  <script>
+  fetch('https://raw.githubusercontent.com/querr-dev/Lumix/main/update.json')
+    .then(r => r.json())
+    .then(data => {
+      if (data.android?.url) document.getElementById('btn-android').href = data.android.url;
+      if (data.androidTv?.url) document.getElementById('btn-tv').href = data.androidTv.url;
+    });
+</script>
 </body>
 </html>
