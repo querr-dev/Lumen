@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://querr-dev.github.io/Lumix/sitemap.xml

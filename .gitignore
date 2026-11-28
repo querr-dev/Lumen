@@ -1,0 +1,30 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+app/build/
+desktop/build/
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Local paths & signing secrets (NEVER commit!)
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# Release packages & external runtime binaries (distributed via GitHub Releases)
+*.apk
+*.exe
+*.msi
+app/libs/*.aar
+desktop/resources/windows/*.exe
+desktop/resources/windows/*.dll
+desktop/resources/windows/*.dat
+desktop/resources/windows/*.db

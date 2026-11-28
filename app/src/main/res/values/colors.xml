@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed signature dark screenshot palette (Default when Icon Monet is OFF — always dark!) -->
+    <color name="lumix_icon_bg_start">#181622</color>
+    <color name="lumix_icon_bg_end">#1F1341</color>
+    <color name="lumix_icon_primary">#BEB2EA</color>
+    <color name="lumix_icon_secondary">#B1A8C3</color>
+    <color name="lumix_icon_tertiary">#D29FB6</color>
+    <color name="lumix_icon_highlight">#CCFFFFFF</color>
+    <color name="lumix_icon_shadow">#40000000</color>
+
+    <!-- Dynamic Monet icon palette fallback (Android 8-11: strictly dark, never white!) -->
+    <color name="lumix_icon_monet_bg_start">#181622</color>
+    <color name="lumix_icon_monet_bg_end">#1F1341</color>
+    <color name="lumix_icon_monet_primary">#BEB2EA</color>
+    <color name="lumix_icon_monet_secondary">#B1A8C3</color>
+    <color name="lumix_icon_monet_tertiary">#D29FB6</color>
+    <color name="lumix_icon_monet_highlight">#CCFFFFFF</color>
+    <color name="lumix_icon_monet_shadow">#40000000</color>
+</resources>

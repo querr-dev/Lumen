@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:installLocation="auto">
+
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.CAMERA"
+        tools:node="remove" />
+
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.faketouch"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <application
+        android:banner="@drawable/tv_banner"
+        tools:remove="android:enableOnBackInvokedCallback">
+
+        <!-- Launch MainActivity directly on Android TV (no activity-alias needed on TV) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            tools:node="replace">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Remove phone icon aliases on TV -->
+        <activity-alias
+            android:name=".MainActivitySquircle"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivityFlow"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivityAperture"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivityShield"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivitySquircleMonet"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivityFlowMonet"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivityApertureMonet"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+        <activity-alias
+            android:name=".MainActivityShieldMonet"
+            android:targetActivity=".MainActivity"
+            tools:node="remove" />
+
+        <!-- Clean VPN service without Android 14+ specialUse / property tags -->
+        <service
+            android:name=".vpn.LumixVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            tools:node="replace">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <!-- Quick Settings Tile is not used on Android TV -->
+        <service
+            android:name=".vpn.LumixQuickSettingsTile"
+            tools:node="remove" />
+
+    </application>
+</manifest>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeAlpha="0.32"
+        android:strokeWidth="4.0"
+        android:strokeColor="@color/lumix_icon_monet_primary" />
+
+    <path
+        android:pathData="M54,26 L70,40"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="5.0"
+        android:strokeColor="@color/lumix_icon_monet_secondary"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M78,44 L73,63"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="5.0"
+        android:strokeColor="@color/lumix_icon_monet_tertiary"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M34,39 L49,28"
+        android:strokeAlpha="0.40"
+        android:strokeWidth="5.0"
+        android:strokeColor="@color/lumix_icon_monet_primary"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M41,34 V65 C41,69.5 44.5,73 49,73 H72"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="74"
+                android:endY="74"
+                android:startX="39"
+                android:startY="32"
+                android:type="linear">
+                <item
+                    android:color="@color/lumix_icon_monet_primary"
+                    android:offset="0.0" />
+                <item
+                    android:color="@color/lumix_icon_monet_tertiary"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path
+        android:fillColor="@color/lumix_icon_monet_tertiary"
+        android:pathData="M62,48 A5,5 0 1,1 61.99,48 Z" />
+    <path
+        android:fillAlpha="0.8"
+        android:fillColor="@color/lumix_icon_monet_highlight"
+        android:pathData="M60.5,46.5 A1.8,1.8 0 1,1 60.49,46.5 Z" />
+</vector>
