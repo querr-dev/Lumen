@@ -38,6 +38,7 @@ import javax.inject.Singleton
 
 @Serializable
 data class UpdatePlatformAsset(
+    val versionName: String? = null,
     val url: String = "",
     val sha256: String = "",
     val sizeBytes: Long = 0L,
@@ -163,7 +164,11 @@ class AppUpdateManager @Inject constructor(
                         return@fold
                     }
 
-                    val isNewer = SemanticVersion.compare(manifest.versionName, currentCleanVersion) > 0
+                    val isTv = BuildConfig.IS_TV || isTelevisionDevice()
+                    val asset = if (isTv) manifest.androidTv else manifest.android
+                    val latestVersionName = asset?.versionName?.takeIf { it.isNotBlank() } ?: manifest.versionName
+
+                    val isNewer = SemanticVersion.compare(latestVersionName, currentCleanVersion) > 0
                     if (!isNewer) {
                         _state.value = AppUpdateState.Idle
                         if (manual) {
@@ -172,13 +177,11 @@ class AppUpdateManager @Inject constructor(
                         return@fold
                     }
 
-                    val isTv = BuildConfig.IS_TV || isTelevisionDevice()
-                    val asset = if (isTv) manifest.androidTv else manifest.android
                     val downloadUrl = asset?.url?.takeIf { it.isNotBlank() }
                     if (downloadUrl == null) {
                         _state.value = AppUpdateState.Idle
                         if (manual) {
-                            _messages.tryEmit("Найдена версия ${manifest.versionName}, но пакет для этого устройства ещё не загружен")
+                            _messages.tryEmit("Найдена версия $latestVersionName, но пакет для этого устройства ещё не загружен")
                         }
                         return@fold
                     }
@@ -186,8 +189,8 @@ class AppUpdateManager @Inject constructor(
                     val mandatory = SemanticVersion.compare(manifest.minSupportedVersion, currentCleanVersion) > 0
                     val available = AvailableAppUpdate(
                         currentVersion = currentCleanVersion,
-                        latestVersion = manifest.versionName,
-                        changelog = manifest.changelog.ifBlank { "Доступна новая версия Lumix ${manifest.versionName}." },
+                        latestVersion = latestVersionName,
+                        changelog = manifest.changelog.ifBlank { "Доступна новая версия Lumix $latestVersionName." },
                         downloadUrl = downloadUrl,
                         sha256 = asset.sha256.trim(),
                         sizeBytes = asset.sizeBytes,
